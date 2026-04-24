@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="New Jersey Army National Guard – Citizen Soldier Portal. Explore 150+ MOS careers, find armories, check eligibility, and enlist.">
+<title>NJ Army National Guard | Citizen Soldier Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A02A;--gold-l:#E8C96A;--gold-d:#8B6E19;
+  --ag:#4A5C3A;--ad:#2C3823;--adp:#1A2315;
+  --tan:#B5A882;--tan-l:#E8DFC8;--off:#F4F1EB;
+  --red:#8B1A1A;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Source Serif 4',Georgia,serif;background:var(--adp);color:var(--off);overflow-x:hidden}
+
+/* SCROLL PROGRESS */
+#sp{position:fixed;top:0;left:0;height:3px;background:var(--gold);z-index:200;width:0%;transition:width .1s}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(26,35,21,0.97);border-bottom:1px solid rgba(201,160,42,0.25);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:62px;backdrop-filter:blur(10px)}
+.nb{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nb-seal{width:40px;height:40px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;color:var(--adp);text-align:center;line-height:1.1;letter-spacing:.03em;flex-shrink:0}
+.nb-title{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.nb-title span{display:block;font-size:9px;font-weight:400;color:var(--tan);letter-spacing:.18em}
+.nl{display:flex;gap:0;list-style:none}
+.nl a{display:block;padding:0 .85rem;height:62px;line-height:62px;font-family:'Oswald',sans-serif;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--tan-l);text-decoration:none;transition:color .2s,background .2s;border-bottom:3px solid transparent}
+.nl a:hover{color:var(--gold);background:rgba(201,160,42,0.06);border-bottom-color:var(--gold)}
+.nl .ncta{background:var(--gold)!important;color:var(--adp)!important;border-radius:2px;font-weight:700!important}
+.nl .ncta:hover{background:var(--gold-l)!important;border-bottom-color:transparent!important}
+.mbt{display:none;background:none;border:none;color:var(--gold);font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;cursor:pointer;padding:.4rem .6rem}
+#mm{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(26,35,21,.98);z-index:99;padding:1rem 2rem;border-bottom:1px solid rgba(201,160,42,.2)}
+#mm.open{display:block}
+#mm a{display:block;padding:.6rem 0;font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--tan-l);text-decoration:none;border-bottom:1px solid rgba(201,160,42,.08)}
+#mm a:hover{color:var(--gold)}
+
+/* HERO */
+.hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden}
+.hbg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,35,21,.96) 0%,rgba(44,56,35,.8) 45%,rgba(26,35,21,.72) 100%);z-index:1}
+.hgrid{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 59px,rgba(201,160,42,.05) 60px),repeating-linear-gradient(90deg,transparent,transparent 59px,rgba(201,160,42,.05) 60px)}
+.hcont{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:0 3rem;padding-top:62px}
+.htag{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:12px}
+.htag::before{content:'';display:inline-block;width:28px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Oswald',sans-serif;font-size:clamp(3.2rem,7vw,6rem);font-weight:700;line-height:.92;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:1.6rem;max-width:640px}
+.hero h1 em{font-style:normal;color:var(--gold);display:block}
+.hsub{font-size:1.05rem;line-height:1.75;color:var(--tan-l);max-width:460px;margin-bottom:2.5rem;font-weight:300}
+.hbtns{display:flex;gap:1rem;flex-wrap:wrap}
+.hstats{position:absolute;right:3rem;bottom:3rem;z-index:2;display:flex;gap:2rem}
+.hstat .num{font-family:'Oswald',sans-serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.hstat .lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--tan);margin-top:3px}
+.sline{position:absolute;left:3rem;bottom:0;width:1px;height:70px;background:linear-gradient(to bottom,rgba(201,160,42,.6),transparent);z-index:2}
+
+/* TICKER */
+.ticker{background:var(--gold);color:var(--adp);padding:9px 0;overflow:hidden;white-space:nowrap}
+.ticker-i{display:inline-block;animation:tick 45s linear infinite;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+@keyframes tick{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+.ts{margin:0 2rem;opacity:.45}
+
+/* SHARED */
+.sec{padding:5rem 0}
+.cnt{max-width:1200px;margin:0 auto;padding:0 3rem}
+.slbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;display:flex;align-items:center;gap:10px}
+.slbl::before{content:'';display:inline-block;width:22px;height:1px;background:var(--gold)}
+.sh2{font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:700;text-transform:uppercase;line-height:1.05;margin-bottom:1.4rem}
+
+/* BUTTONS */
+.bp{display:inline-block;padding:.9rem 2rem;background:var(--gold);color:var(--adp);font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:none;cursor:pointer;transition:background .2s,transform .15s}
+.bp:hover{background:var(--gold-l);transform:translateY(-2px)}
+.bo{display:inline-block;padding:.9rem 2rem;border:1px solid rgba(201,160,42,.5);color:var(--gold-l);font-family:'Oswald',sans-serif;font-size:13px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:border-color .2s,background .2s,transform .15s;background:none;cursor:pointer}
+.bo:hover{border-color:var(--gold);background:rgba(201,160,42,.08);transform:translateY(-2px)}
+.bd{display:inline-block;padding:.9rem 2.2rem;background:var(--adp);color:var(--gold);font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border-radius:2px;border:1px solid rgba(201,160,42,.3);cursor:pointer;transition:background .2s}
+.bd:hover{background:var(--ag)}
+
+/* MISSION */
+.mission{background:var(--ad);border-top:1px solid rgba(201,160,42,.12);border-bottom:1px solid rgba(201,160,42,.12)}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.mtext p{font-size:1rem;line-height:1.8;color:var(--tan-l);margin-bottom:1rem;font-weight:300}
+.mpills{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2rem}
+.mp{background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.18);border-radius:4px;padding:1.25rem;transition:border-color .2s,background .2s}
+.mp:hover{border-color:rgba(201,160,42,.45);background:rgba(201,160,42,.1)}
+.mp-ico{font-size:1.5rem;margin-bottom:.6rem}
+.mp h3{font-family:'Oswald',sans-serif;font-size:.9rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.4rem}
+.mp p{font-size:.82rem;line-height:1.6;color:var(--tan);font-weight:300}
+
+/* STEPS */
+.steps-sec{background:var(--adp)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:2.5rem}
+.step{background:var(--ad);border:1px solid rgba(201,160,42,.15);border-radius:4px;padding:1.5rem 1rem;text-align:center;transition:border-color .2s,transform .2s}
+.step:hover{border-color:rgba(201,160,42,.4);transform:translateY(-3px)}
+.step-n{font-family:'Oswald',sans-serif;font-size:2.5rem;font-weight:700;color:rgba(201,160,42,.2);line-height:1;margin-bottom:.5rem}
+.step h3{font-family:'Oswald',sans-serif;font-size:.88rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:.4rem}
+.step p{font-size:.78rem;line-height:1.55;color:var(--tan);font-weight:300}
+
+/* MOS EXPLORER */
+.mos-sec{background:rgba(44,56,35,.35);border-top:1px solid rgba(201,160,42,.1);border-bottom:1px solid rgba(201,160,42,.1)}
+.mos-controls{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem;align-items:center}
+.mos-search{flex:1;min-width:220px;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.25);border-radius:4px;padding:.7rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--off);outline:none;transition:border-color .2s}
+.mos-search::placeholder{color:var(--tan)}
+.mos-search:focus{border-color:var(--gold)}
+.mos-filter{background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.2);border-radius:4px;padding:.7rem 1rem;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--off);outline:none;cursor:pointer;transition:border-color .2s}
+.mos-filter:hover,.mos-filter.active{border-color:var(--gold);background:rgba(201,160,42,.12);color:var(--gold)}
+.mos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;max-height:580px;overflow-y:auto;padding-right:.5rem}
+.mos-grid::-webkit-scrollbar{width:4px}
+.mos-grid::-webkit-scrollbar-track{background:rgba(201,160,42,.05)}
+.mos-grid::-webkit-scrollbar-thumb{background:rgba(201,160,42,.3);border-radius:2px}
+.mc{background:var(--ad);border:1px solid rgba(201,160,42,.12);border-radius:4px;padding:1.2rem;cursor:pointer;transition:border-color .25s,background .25s,transform .2s}
+.mc:hover{border-color:rgba(201,160,42,.45);background:rgba(74,92,58,.4);transform:translateY(-2px)}
+.mc-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.5rem}
+.mc-mos{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--gold);letter-spacing:.1em}
+.mc-bonus{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#5a9a5a;background:rgba(90,154,90,.12);border:1px solid rgba(90,154,90,.3);border-radius:2px;padding:2px 6px}
+.mc h4{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;text-transform:uppercase;color:var(--off);margin-bottom:.4rem;line-height:1.2}
+.mc p{font-size:.78rem;line-height:1.5;color:var(--tan);font-weight:300;margin-bottom:.7rem}
+.mc-meta{display:flex;gap:.8rem;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.1em;color:rgba(181,168,130,.6);text-transform:uppercase}
+.mc-cat{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-right:.5rem}
+.cat-combat{background:rgba(139,26,26,.2);color:#c97070;border:1px solid rgba(139,26,26,.3)}
+.cat-intel{background:rgba(42,90,201,.15);color:#7098c9;border:1px solid rgba(42,90,201,.25)}
+.cat-medical{background:rgba(42,139,90,.15);color:#70c98b;border:1px solid rgba(42,139,90,.25)}
+.cat-engineer{background:rgba(139,110,26,.15);color:#c9a870;border:1px solid rgba(139,110,26,.25)}
+.cat-aviation{background:rgba(90,42,139,.15);color:#a870c9;border:1px solid rgba(90,42,139,.25)}
+.cat-logistics{background:rgba(42,139,139,.15);color:#70c9c9;border:1px solid rgba(42,139,139,.25)}
+.mos-count{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--tan);margin-bottom:1rem}
+
+/* MODAL */
+.modal-bg{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem}
+.modal-bg.open{display:flex}
+.modal{background:var(--ad);border:1px solid rgba(201,160,42,.25);border-radius:6px;padding:2rem;max-width:560px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--tan);cursor:pointer;font-size:1.4rem;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--gold)}
+.modal h2{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.modal-cat{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin-bottom:1.5rem}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+.modal-box{background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.18);border-radius:4px;padding:1rem}
+.modal-box h5{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem}
+.modal-box p{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:600;color:var(--off)}
+.modal-desc{font-size:.9rem;line-height:1.7;color:var(--tan-l);font-weight:300;margin-bottom:1.5rem}
+.modal-bonus{background:rgba(90,154,90,.1);border:1px solid rgba(90,154,90,.3);border-radius:4px;padding:.75rem 1rem;margin-bottom:1.5rem;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#70c98b}
+.modal-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+
+/* ARMORIES */
+.arm-sec{background:var(--adp)}
+.arm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem;margin-top:2.5rem}
+.ac{background:var(--ad);border:1px solid rgba(201,160,42,.12);border-radius:4px;padding:1.5rem;transition:border-color .25s,transform .2s}
+.ac:hover{border-color:rgba(201,160,42,.4);transform:translateY(-2px)}
+.ac-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem}
+.ac h3{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:600;text-transform:uppercase;color:var(--gold);letter-spacing:.06em}
+.ac-drill{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);background:rgba(201,160,42,.1);border:1px solid rgba(201,160,42,.2);border-radius:2px;padding:3px 7px;white-space:nowrap}
+.ac-addr{font-size:.82rem;color:var(--tan);margin-bottom:.6rem;font-weight:300}
+.ac-rec{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.12em;color:rgba(181,168,130,.7);margin-bottom:.4rem}
+.ac-phone{font-family:'IBM Plex Mono',monospace;font-size:.85rem;font-weight:500;color:var(--gold-l);text-decoration:none;letter-spacing:.05em}
+.ac-phone:hover{color:var(--gold)}
+
+/* ELIGIBILITY */
+.elig-sec{background:rgba(44,56,35,.4);border-top:1px solid rgba(201,160,42,.1)}
+.elig-form{background:var(--ad);border:1px solid rgba(201,160,42,.15);border-radius:4px;padding:2.5rem;max-width:720px;margin:2.5rem auto 0}
+.elig-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.field-lbl{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin-bottom:.5rem;display:block}
+.fi{width:100%;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.2);border-radius:4px;padding:.7rem 1rem;font-family:'Source Serif 4',serif;font-size:.9rem;color:var(--off);outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--gold)}
+select.fi option{background:var(--ad);color:var(--off)}
+input[type=range].fi{padding:.3rem 0;background:transparent;border:none;accent-color:var(--gold)}
+.range-val{font-family:'IBM Plex Mono',monospace;font-size:1rem;font-weight:500;color:var(--gold);display:block;margin-top:.2rem}
+.elig-result{display:none;text-align:center;padding:2rem;background:rgba(90,154,90,.1);border:1px solid rgba(90,154,90,.3);border-radius:4px;margin-top:1.5rem}
+.elig-score{font-family:'Oswald',sans-serif;font-size:3.5rem;font-weight:700;color:var(--gold);margin-bottom:.5rem}
+.elig-status{font-family:'Oswald',sans-serif;font-size:1.2rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.75rem}
+.elig-msg{font-size:.88rem;line-height:1.65;color:var(--tan-l);font-weight:300;max-width:480px;margin:0 auto 1.5rem}
+.elig-recs{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem;text-align:left}
+.elig-rec{background:var(--ad);border:1px solid rgba(201,160,42,.15);border-radius:4px;padding:.8rem}
+.elig-rec .rm{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--gold)}
+.elig-rec .rt{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;text-transform:uppercase;color:var(--off);margin-top:.2rem}
+
+/* BENEFITS */
+.ben-sec{background:var(--ag);border-top:1px solid rgba(201,160,42,.18)}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2.5rem}
+.bi{padding:1.2rem .8rem;border-top:2px solid rgba(201,160,42,.35);transition:border-top-color .2s}
+.bi:hover{border-top-color:var(--gold)}
+.bi-ico{font-size:1.4rem;margin-bottom:.6rem}
+.bi h4{font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.3rem}
+.bi p{font-size:.78rem;line-height:1.55;color:var(--tan-l);font-weight:300}
+
+/* CTA */
+.cta-bar{background:var(--gold);padding:3.5rem 0;position:relative;overflow:hidden}
+.cta-bar::before{content:'NJNG';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:10rem;font-weight:700;color:rgba(44,56,35,.1);line-height:1;pointer-events:none}
+.cta-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.cta-bar h2{font-family:'Oswald',sans-serif;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:700;text-transform:uppercase;color:var(--adp);line-height:1.1}
+.cta-bar p{font-size:.9rem;color:var(--ad);margin-top:.4rem;font-weight:300}
+.cta-btns{display:flex;gap:.75rem;flex-wrap:wrap}
+
+/* CONTACT MODAL */
+.cform input,.cform textarea,.cform select{width:100%;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.2);border-radius:4px;padding:.7rem 1rem;font-family:'Source Serif 4',serif;font-size:.88rem;color:var(--off);outline:none;transition:border-color .2s;margin-bottom:.75rem}
+.cform input:focus,.cform textarea:focus,.cform select:focus{border-color:var(--gold)}
+.cform select option{background:var(--ad)}
+.success-msg{display:none;text-align:center;padding:1.5rem;background:rgba(90,154,90,.1);border:1px solid rgba(90,154,90,.3);border-radius:4px;margin-top:1rem}
+.success-msg p{color:#70c98b;font-family:'IBM Plex Mono',monospace;font-size:.85rem;letter-spacing:.08em}
+
+/* FOOTER */
+footer{background:#0C1108;border-top:1px solid rgba(201,160,42,.18);padding:3rem 0 1.5rem}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+.fbrand p{font-size:.8rem;line-height:1.7;color:var(--tan);margin-top:.75rem;font-weight:300;max-width:240px}
+.fbrand-nm{font-family:'Oswald',sans-serif;font-size:.95rem;font-weight:700;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.fc h4{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.fc ul{list-style:none}
+.fc ul li{margin-bottom:.5rem}
+.fc ul a{font-size:.8rem;color:var(--tan);text-decoration:none;transition:color .2s;font-weight:300}
+.fc ul a:hover{color:var(--gold-l)}
+.fb{border-top:1px solid rgba(201,160,42,.1);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.fb p{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;color:rgba(181,168,130,.45);text-transform:uppercase}
+.fb-flag{display:flex;align-items:center;gap:6px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(181,168,130,.45);text-transform:uppercase}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .mgrid,.elig-grid,.fgrid{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .ben-grid{grid-template-columns:repeat(2,1fr)}
+  .elig-recs{grid-template-columns:1fr 1fr}
+  .hstats{position:relative;right:auto;bottom:auto;margin-top:2rem;flex-wrap:wrap}
+  .nl{display:none}
+  .mbt{display:block}
+  .cta-inner{flex-direction:column}
+  .modal-grid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .arm-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .hcont{padding:0 1.5rem;padding-top:62px}
+  .cnt{padding:0 1.5rem}
+  .steps{grid-template-columns:1fr 1fr}
+  .ben-grid{grid-template-columns:1fr}
+  .elig-recs{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+
+<div id="sp"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nb">
+    <div class="nb-seal">NJ<br>ARNG</div>
+    <div class="nb-title">New Jersey Army National Guard<span>Citizen Soldier Portal</span></div>
+  </a>
+  <ul class="nl">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#mos">150+ MOS</a></li>
+    <li><a href="#armories">Armories</a></li>
+    <li><a href="#eligibility">Eligibility</a></li>
+    <li><a href="#benefits">Benefits</a></li>
+    <li><a href="#" class="ncta" onclick="openModal('contact');return false">Apply Now</a></li>
+  </ul>
+  <button class="mbt" onclick="toggleMenu()">MENU</button>
+</nav>
+<div id="mm">
+  <a href="#mission" onclick="closeMenu()">Mission</a>
+  <a href="#mos" onclick="closeMenu()">MOS Careers</a>
+  <a href="#armories" onclick="closeMenu()">Armories</a>
+  <a href="#eligibility" onclick="closeMenu()">Eligibility</a>
+  <a href="#benefits" onclick="closeMenu()">Benefits</a>
+  <a href="#" onclick="openModal('contact');closeMenu();return false">Apply Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hgrid"></div>
+  <div class="hbg"></div>
+  <div class="hcont">
+    <div class="htag">Always Ready · Always There · Est. 1755</div>
+    <h1>Own Your<br>Future,<br><em>Serve NJ.</em></h1>
+    <p class="hsub">Join the NJ Army National Guard — keep your civilian life while earning leadership training, 100% tuition waiver, up to $20K bonus, and professional skills that last a lifetime.</p>
+    <div class="hbtns">
+      <button class="bp" onclick="document.getElementById('eligibility').scrollIntoView({behavior:'smooth'})">Check Eligibility</button>
+      <button class="bo" onclick="document.getElementById('mos').scrollIntoView({behavior:'smooth'})">Browse 150+ MOS</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="num">150+</div><div class="lbl">MOS Careers</div></div>
+      <div class="hstat"><div class="num">11</div><div class="lbl">NJ Armories</div></div>
+      <div class="hstat"><div class="num">$20K</div><div class="lbl">Bonus Eligible</div></div>
+      <div class="hstat"><div class="num">269</div><div class="lbl">Yrs of Service</div></div>
+    </div>
+  </div>
+  <div class="sline"></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-i">Always Ready, Always There<span class="ts">◆</span>100% NJ Tuition Waiver<span class="ts">◆</span>150+ MOS Career Paths<span class="ts">◆</span>Citizen Soldiers · Community Heroes<span class="ts">◆</span>Up to $20,000 Enlistment Bonus<span class="ts">◆</span>Part-time Service · Full-time Benefits<span class="ts">◆</span>Protecting New Jersey Since 1755<span class="ts">◆</span>Always Ready, Always There<span class="ts">◆</span>100% NJ Tuition Waiver<span class="ts">◆</span>150+ MOS Career Paths<span class="ts">◆</span></div></div>
+
+<!-- MISSION -->
+<section class="sec mission" id="mission">
+  <div class="cnt">
+    <div class="mgrid">
+      <div class="mtext">
+        <div class="slbl">Our Mission</div>
+        <h2 class="sh2">One Weekend<br>a Month. Two<br><em style="color:var(--gold);font-style:normal">Missions.</em></h2>
+        <p>The New Jersey Army National Guard serves a dual mission: providing trained, ready units to support the U.S. Army overseas — and protecting life and property here at home during emergencies.</p>
+        <p>As citizen-soldiers, our Guardsmen maintain civilian careers and lives while remaining ready to answer the call whenever and wherever needed — neighbors, colleagues, and protectors of New Jersey.</p>
+        <div class="mpills">
+          <div class="mp"><div class="mp-ico">⚔️</div><h3>Federal</h3><p>Supporting active Army operations and national defense worldwide.</p></div>
+          <div class="mp"><div class="mp-ico">🏠</div><h3>State</h3><p>Responding to natural disasters and civil emergencies across NJ.</p></div>
+          <div class="mp"><div class="mp-ico">🎓</div><h3>Training</h3><p>World-class military and leadership training that transfers to civilian careers.</p></div>
+          <div class="mp"><div class="mp-ico">🤝</div><h3>Community</h3><p>Deeply rooted in NJ communities — neighbors serving neighbors.</p></div>
+        </div>
+      </div>
+      <div>
+        <div class="slbl">Your Path to Enlistment</div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--off);margin-bottom:1.5rem">5-Step Roadmap</h3>
+        <div style="display:flex;flex-direction:column;gap:.75rem">
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.15);border-radius:4px"><div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:rgba(201,160,42,.3);line-height:1;min-width:2rem">1</div><div><strong style="font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:.2rem">Talk to a Recruiter</strong><span style="font-size:.78rem;color:var(--tan);font-weight:300">Get your questions answered and find the right path.</span></div></div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.15);border-radius:4px"><div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:rgba(201,160,42,.3);line-height:1;min-width:2rem">2</div><div><strong style="font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:.2rem">Practice ASVAB</strong><span style="font-size:.78rem;color:var(--tan);font-weight:300">Take a diagnostic and explore MOS options that fit your scores.</span></div></div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.15);border-radius:4px"><div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:rgba(201,160,42,.3);line-height:1;min-width:2rem">3</div><div><strong style="font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:.2rem">Medical + MEPS</strong><span style="font-size:.78rem;color:var(--tan);font-weight:300">Complete physical and qualification screening at MEPS.</span></div></div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:rgba(201,160,42,.06);border:1px solid rgba(201,160,42,.15);border-radius:4px"><div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:rgba(201,160,42,.3);line-height:1;min-width:2rem">4</div><div><strong style="font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:.2rem">Choose MOS</strong><span style="font-size:.78rem;color:var(--tan);font-weight:300">Select a role aligned to your goals and civilian interests.</span></div></div>
+          <div style="display:flex;align-items:flex-start;gap:1rem;padding:1rem;background:rgba(201,160,42,.08);border:1px solid rgba(201,160,42,.3);border-radius:4px"><div style="font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;color:var(--gold);line-height:1;min-width:2rem">5</div><div><strong style="font-family:'Oswald',sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--gold);display:block;margin-bottom:.2rem">Ship to Training</strong><span style="font-size:.78rem;color:var(--tan-l);font-weight:300">Begin Basic and AIT — your mission starts here.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOS EXPLORER -->
+<section class="sec mos-sec" id="mos">
+  <div class="cnt">
+    <div class="slbl">Career Explorer</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+      <h2 class="sh2" style="margin-bottom:0">150+ Military<br>Occupational Specialties</h2>
+      <p style="font-size:.85rem;color:var(--tan);max-width:340px;font-weight:300;line-height:1.6">From cyber warfare to combat medicine — find the career that fits your skills and goals.</p>
+    </div>
+    <div class="mos-controls">
+      <input type="text" class="mos-search" id="mos-search" placeholder="Search MOS code or title...">
+      <button class="mos-filter active" data-cat="all" onclick="filterMOS('all',this)">All</button>
+      <button class="mos-filter" data-cat="combat" onclick="filterMOS('combat',this)">Combat</button>
+      <button class="mos-filter" data-cat="intel" onclick="filterMOS('intel',this)">Intel / Cyber</button>
+      <button class="mos-filter" data-cat="medical" onclick="filterMOS('medical',this)">Medical</button>
+      <button class="mos-filter" data-cat="engineer" onclick="filterMOS('engineer',this)">Engineering</button>
+      <button class="mos-filter" data-cat="aviation" onclick="filterMOS('aviation',this)">Aviation</button>
+      <button class="mos-filter" data-cat="logistics" onclick="filterMOS('logistics',this)">Logistics</button>
+    </div>
+    <div class="mos-count" id="mos-count">Showing all careers</div>
+    <div class="mos-grid" id="mos-grid"></div>
+  </div>
+</section>
+
+<!-- ARMORIES -->
+<section class="sec arm-sec" id="armories">
+  <div class="cnt">
+    <div class="slbl">Find Your Armory</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:.5rem">
+      <h2 class="sh2" style="margin-bottom:0">11 NJ Armory<br>Locations</h2>
+      <p style="font-size:.85rem;color:var(--tan);max-width:360px;font-weight:300;line-height:1.6">Drill times, recruiter contacts, and addresses for every armory in New Jersey.</p>
+    </div>
+    <div class="arm-grid" id="arm-grid"></div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section class="sec elig-sec" id="eligibility">
+  <div class="cnt">
+    <div style="text-align:center;margin-bottom:.5rem">
+      <div class="slbl" style="justify-content:center">Pre-Screen Tool</div>
+      <h2 class="sh2">Check Your Eligibility</h2>
+      <p style="font-size:.95rem;color:var(--tan-l);max-width:520px;margin:0 auto;font-weight:300;line-height:1.7">Answer a few questions to see your eligibility score and get personalized MOS recommendations. Recruiters can help with waivers.</p>
+    </div>
+    <div class="elig-form">
+      <form class="cform" id="elig-form" onsubmit="calcElig(event)">
+        <div class="elig-grid">
+          <div>
+            <label class="field-lbl">Age</label>
+            <input type="range" class="fi" id="e-age" min="16" max="42" value="25" oninput="document.getElementById('age-v').textContent=this.value">
+            <span class="range-val" id="age-v">25</span>
+          </div>
+          <div>
+            <label class="field-lbl">Education Level</label>
+            <select class="fi" id="e-edu">
+              <option value="none">No diploma / GED</option>
+              <option value="ged">GED</option>
+              <option value="hs" selected>High School Diploma</option>
+              <option value="college">Some College / Degree</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Citizenship</label>
+            <select class="fi" id="e-cit">
+              <option value="no">Not US Citizen / PR</option>
+              <option value="pr">Permanent Resident</option>
+              <option value="us" selected>US Citizen</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Estimated ASVAB GT Score</label>
+            <input type="range" class="fi" id="e-asvab" min="70" max="140" value="100" oninput="document.getElementById('asvab-v').textContent=this.value">
+            <span class="range-val" id="asvab-v">100</span>
+          </div>
+          <div>
+            <label class="field-lbl">Prior Military Service?</label>
+            <select class="fi" id="e-prior">
+              <option value="no" selected>No Prior Service</option>
+              <option value="ng">National Guard</option>
+              <option value="active">Active Duty</option>
+              <option value="reserve">Reserve</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-lbl">Area of Interest</label>
+            <select class="fi" id="e-cat">
+              <option value="any">Any / Undecided</option>
+              <option value="combat">Combat Arms</option>
+              <option value="intel">Intelligence / Cyber</option>
+              <option value="medical">Medical</option>
+              <option value="engineer">Engineering</option>
+              <option value="aviation">Aviation</option>
+              <option value="logistics">Logistics / Support</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="bp" style="width:100%;margin-top:1.5rem;padding:1rem;font-size:15px;letter-spacing:.2em">Calculate My Eligibility →</button>
+      </form>
+      <div class="elig-result" id="elig-result">
+        <div class="elig-score" id="elig-score-val">—</div>
+        <div class="elig-status" id="elig-status">—</div>
+        <p class="elig-msg" id="elig-msg"></p>
+        <div class="elig-recs" id="elig-recs"></div>
+        <button class="bp" onclick="openModal('contact')">Talk to a Recruiter →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec ben-sec" id="benefits">
+  <div class="cnt">
+    <div class="slbl">Why Serve</div>
+    <h2 class="sh2">More Than a Weekend</h2>
+    <p style="font-size:.95rem;color:var(--tan-l);max-width:540px;font-weight:300;line-height:1.75">Serving in the NJNG comes with world-class benefits that support you, your education, and your family — building a foundation that lasts your entire career and beyond.</p>
+    <div class="ben-grid">
+      <div class="bi"><div class="bi-ico">🎓</div><h4>100% Tuition Waiver</h4><p>Full tuition coverage at any NJ state college or university through the NJ National Guard Tuition Program.</p></div>
+      <div class="bi"><div class="bi-ico">💰</div><h4>Enlistment Bonuses</h4><p>Up to $20,000 enlistment bonus for qualifying MOS positions and prior-service members joining the Guard.</p></div>
+      <div class="bi"><div class="bi-ico">🏥</div><h4>Healthcare</h4><p>Access to TRICARE health coverage options for you and your family during activated service periods.</p></div>
+      <div class="bi"><div class="bi-ico">🏦</div><h4>Military Retirement</h4><p>Retirement pension beginning at age 60 after 20 qualifying years of service in the National Guard.</p></div>
+      <div class="bi"><div class="bi-ico">🎽</div><h4>Skills Training</h4><p>Technical and leadership credentials that directly advance your civilian career and professional development.</p></div>
+      <div class="bi"><div class="bi-ico">🏠</div><h4>VA Home Loans</h4><p>Eligibility for VA-backed home loans with no down payment required after qualifying service periods.</p></div>
+      <div class="bi"><div class="bi-ico">✈️</div><h4>Travel & Adventure</h4><p>Train and deploy across the U.S. and around the world alongside fellow New Jersey citizen-soldiers.</p></div>
+      <div class="bi"><div class="bi-ico">🛡️</div><h4>Split Training</h4><p>Attend Basic Training between your junior and senior year of high school — finish school before AIT.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-bar">
+  <div class="cnt">
+    <div class="cta-inner">
+      <div>
+        <h2>Ready to Serve<br>New Jersey?</h2>
+        <p>Talk to a recruiter today — 24-hour follow-up guaranteed.</p>
+      </div>
+      <div class="cta-btns">
+        <a href="tel:1-800-522-0936" class="bd" style="color:var(--adp);background:var(--adp);color:var(--gold)">📞 1-800-522-0936</a>
+        <button class="bd" onclick="openModal('contact')">Contact a Recruiter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="cnt">
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="fbrand-nm">NJ Army National Guard</div>
+        <p>Serving the citizens of New Jersey and the United States since 1755. Always Ready. Always There.</p>
+        <p style="margin-top:.75rem;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(181,168,130,.45);text-transform:uppercase">Joint Force HQ – New Jersey<br>Lawrenceville, NJ 08648<br>📞 1-800-522-0936</p>
+      </div>
+      <div class="fc"><h4>Soldiers</h4><ul><li><a href="#">myPay</a></li><li><a href="#">AKO / milSuite</a></li><li><a href="#">Training Schedules</a></li><li><a href="#">Travel Vouchers</a></li><li><a href="#">Family Support</a></li></ul></div>
+      <div class="fc"><h4>Recruiting</h4><ul><li><a href="#eligibility">Check Eligibility</a></li><li><a href="#mos">MOS Explorer</a></li><li><a href="#benefits">Benefits</a></li><li><a href="#armories">Find an Armory</a></li><li><a href="#" onclick="openModal('contact');return false">Contact Recruiter</a></li></ul></div>
+      <div class="fc"><h4>About</h4><ul><li><a href="#">History</a></li><li><a href="#">Leadership</a></li><li><a href="#armories">Units & Armories</a></li><li><a href="#">News Room</a></li><li><a href="#" onclick="openModal('contact');return false">Contact Us</a></li></ul></div>
+    </div>
+    <div class="fb">
+      <p>© 2026 New Jersey Army National Guard · An official U.S. Government website · Equal Opportunity Employer</p>
+      <div class="fb-flag"><span>🇺🇸</span><span>Always Ready · Always There</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- MOS DETAIL MODAL -->
+<div class="modal-bg" id="mos-modal" onclick="if(event.target===this)closeModal('mos-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('mos-modal')">✕</button>
+    <div id="mm-cat"></div>
+    <h2 id="mm-title"></h2>
+    <div class="modal-cat" id="mm-code"></div>
+    <p class="modal-desc" id="mm-desc"></p>
+    <div class="modal-grid">
+      <div class="modal-box"><h5>ASVAB Requirement</h5><p id="mm-asvab"></p></div>
+      <div class="modal-box"><h5>Training Length</h5><p id="mm-training"></p></div>
+    </div>
+    <div class="modal-bonus" id="mm-bonus" style="display:none">✦ Bonus Eligible — Special enlistment incentives available for this MOS</div>
+    <div class="modal-btns">
+      <button class="bp" onclick="openModal('contact');closeModal('mos-modal')">Talk to a Recruiter →</button>
+      <button class="bo" onclick="closeModal('mos-modal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT MODAL -->
+<div class="modal-bg" id="contact-modal" onclick="if(event.target===this)closeModal('contact-modal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('contact-modal')">✕</button>
+    <h2>Contact a Recruiter</h2>
+    <p style="font-size:.82rem;color:var(--tan);margin-bottom:1.5rem;font-weight:300">Our team responds within 24 hours. Tell us your goals and we'll connect you with the right recruiter.</p>
+    <form class="cform" id="contact-form" onsubmit="submitContact(event)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+        <input type="text" placeholder="First Name *" required>
+        <input type="text" placeholder="Last Name *" required>
+      </div>
+      <input type="email" placeholder="Email Address *" required>
+      <input type="tel" placeholder="Phone Number *" required>
+      <input type="text" placeholder="ZIP Code" maxlength="5">
+      <select required>
+        <option value="">What interests you?</option>
+        <option>Specific MOS / Career</option>
+        <option>Eligibility Questions</option>
+        <option>Tuition / Bonus Benefits</option>
+        <option>Split Training Option</option>
+        <option>General Information</option>
+      </select>
+      <textarea placeholder="Tell us about your goals, questions, or any specific MOS codes you're interested in..." rows="3"></textarea>
+      <button type="submit" class="bp" style="width:100%;padding:.9rem;font-size:14px;letter-spacing:.18em">Send Message →</button>
+    </form>
+    <div class="success-msg" id="contact-success">
+      <p>✓ MESSAGE SENT — Your recruiter will contact you within 24 hours. Check your email and phone.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ──────────────────────────────────────────────────────────────────
+const CAREERS=[
+  {mos:"09S",title:"OCS Candidate",cat:"combat",desc:"Earn your commission as an Army Officer through Officer Candidate School.",training:"12 Weeks",asvab:"110 GT",bonus:true},
+  {mos:"09W",title:"WOCS Candidate",cat:"combat",desc:"Technical experts who become Warrant Officers in specialized fields.",training:"5 Weeks",asvab:"110 GT",bonus:false},
+  {mos:"11B",title:"Infantryman",cat:"combat",desc:"The primary land combat force. Expert in local security and tactical movement.",training:"22 Weeks (OSUT)",asvab:"87 CO",bonus:true},
+  {mos:"11C",title:"Indirect Fire Infantryman",cat:"combat",desc:"Provide mortar fire support to suppress enemy forces.",training:"22 Weeks (OSUT)",asvab:"87 CO",bonus:true},
+  {mos:"12B",title:"Combat Engineer",cat:"engineer",desc:"Construct defenses, clear obstacles, and handle explosives.",training:"14 Weeks",asvab:"87 CO",bonus:true},
+  {mos:"12C",title:"Bridge Crewmember",cat:"engineer",desc:"Construct and maintain tactical bridges for troop movement.",training:"9 Weeks",asvab:"87 CO",bonus:false},
+  {mos:"12D",title:"Diver",cat:"engineer",desc:"Perform underwater reconnaissance, demolition, and salvage operations.",training:"18 Weeks",asvab:"106 GT / 106 ST",bonus:true},
+  {mos:"12M",title:"Firefighter",cat:"engineer",desc:"Provide fire protection and rescue for airfields and structures.",training:"13 Weeks",asvab:"88 GM",bonus:true},
+  {mos:"12N",title:"Horizontal Construction Engineer",cat:"engineer",desc:"Operate heavy equipment to build roads, airfields, and defenses.",training:"9 Weeks",asvab:"90 GM",bonus:true},
+  {mos:"12P",title:"Prime Power Production",cat:"engineer",desc:"Install and maintain large-scale power generation systems.",training:"52 Weeks",asvab:"110 GT / 110 ST",bonus:true},
+  {mos:"12R",title:"Interior Electrician",cat:"engineer",desc:"Install and repair electrical wiring and light systems.",training:"7 Weeks",asvab:"93 EL",bonus:true},
+  {mos:"12T",title:"Technical Engineer",cat:"engineer",desc:"Conduct land surveys and create maps for construction projects.",training:"18 Weeks",asvab:"101 ST",bonus:false},
+  {mos:"12Y",title:"Geospatial Engineer",cat:"intel",desc:"Collect and analyze geographical data to create precision maps.",training:"18 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"13B",title:"Cannon Crewmember",cat:"combat",desc:"Operate high-powered mobile howitzers for long-range fire support.",training:"10 Weeks",asvab:"93 FA",bonus:true},
+  {mos:"13F",title:"Fire Support Specialist",cat:"combat",desc:"Coordinate artillery and air support for ground units.",training:"11 Weeks",asvab:"96 FA",bonus:true},
+  {mos:"13M",title:"MLRS / HIMARS",cat:"combat",desc:"Operate advanced multiple launch rocket systems.",training:"7 Weeks",asvab:"95 OF",bonus:true},
+  {mos:"14E",title:"Patriot Fire Control Operator",cat:"combat",desc:"Manage advanced air defense missile engagement systems.",training:"20 Weeks",asvab:"105 GT / 105 MM",bonus:true},
+  {mos:"14G",title:"Air Defense Battle Management",cat:"intel",desc:"Coordinate air defense sensors and data links.",training:"13 Weeks",asvab:"99 GT / 98 MM",bonus:false},
+  {mos:"14P",title:"Air & Missile Defense Operator",cat:"combat",desc:"Operate various missile systems for air defense.",training:"10 Weeks",asvab:"95 OF",bonus:true},
+  {mos:"14S",title:"Avenger Crewmember",cat:"combat",desc:"Operate the Avenger missile system to protect ground troops.",training:"10 Weeks",asvab:"95 OF",bonus:true},
+  {mos:"15B",title:"Aircraft Powerplant Repairer",cat:"aviation",desc:"Repair and maintain aircraft turbine engines.",training:"18 Weeks",asvab:"104 MM",bonus:false},
+  {mos:"15C",title:"MQ-1 Operator",cat:"aviation",desc:"Pilot advanced Gray Eagle unmanned aircraft systems.",training:"23 Weeks",asvab:"102 ST",bonus:true},
+  {mos:"15F",title:"Aircraft Electrician",cat:"aviation",desc:"Repair aircraft electrical and instrumentation systems.",training:"19 Weeks",asvab:"104 MM",bonus:false},
+  {mos:"15M",title:"MQ-1 Repairer",cat:"aviation",desc:"Maintain the MQ-1 Gray Eagle unmanned aircraft.",training:"17 Weeks",asvab:"104 MM",bonus:true},
+  {mos:"15N",title:"Avionic Mechanic",cat:"aviation",desc:"Maintain communication and navigation systems on aircraft.",training:"19 Weeks",asvab:"104 MM",bonus:false},
+  {mos:"15P",title:"Aviation Operations Specialist",cat:"aviation",desc:"Coordinate flight plans and aviation mission logistics.",training:"8 Weeks",asvab:"90 CL / 100 GT",bonus:false},
+  {mos:"15Q",title:"Air Traffic Control Operator",cat:"aviation",desc:"Control aircraft landing and takeoff at military airfields.",training:"15 Weeks",asvab:"101 ST",bonus:false},
+  {mos:"15R",title:"AH-64 Apache Repairer",cat:"aviation",desc:"Maintain the AH-64 Apache Attack Helicopter.",training:"17 Weeks",asvab:"104 MM",bonus:true},
+  {mos:"15T",title:"UH-60 Blackhawk Repairer",cat:"aviation",desc:"Maintain the Army's premier transport helicopter.",training:"15 Weeks",asvab:"104 MM",bonus:true},
+  {mos:"15U",title:"CH-47 Chinook Repairer",cat:"aviation",desc:"Maintain the Army's heavy-lift transport helicopter.",training:"17 Weeks",asvab:"104 MM",bonus:true},
+  {mos:"15W",title:"RQ-7 Operator",cat:"aviation",desc:"Pilot the RQ-7 Shadow unmanned aircraft system.",training:"23 Weeks",asvab:"102 ST",bonus:true},
+  {mos:"17C",title:"Cyber Operations Specialist",cat:"intel",desc:"Protect networks and conduct offensive cyber operations for national defense.",training:"45 Weeks",asvab:"110 GT / 112 ST",bonus:true},
+  {mos:"17E",title:"Electronic Warfare Specialist",cat:"intel",desc:"Use electromagnetic energy to defeat enemy communication systems.",training:"13 Weeks",asvab:"101 ST / 107 GT",bonus:true},
+  {mos:"18B",title:"SF Weapons Sergeant",cat:"combat",desc:"Special Forces expert in all U.S. and foreign weapons systems.",training:"52+ Weeks",asvab:"110 GT",bonus:true},
+  {mos:"18C",title:"SF Engineer Sergeant",cat:"combat",desc:"Special Forces expert in construction and demolition operations.",training:"52+ Weeks",asvab:"110 GT",bonus:true},
+  {mos:"18D",title:"SF Medical Sergeant",cat:"medical",desc:"Special Forces expert in advanced trauma care and surgery.",training:"52+ Weeks",asvab:"110 GT",bonus:true},
+  {mos:"18X",title:"Special Forces Candidate",cat:"combat",desc:"The entry path for Green Beret candidates. Selective and challenging.",training:"Varies",asvab:"110 GT",bonus:true},
+  {mos:"19D",title:"Cavalry Scout",cat:"combat",desc:"The eyes and ears of the commander on the battlefield.",training:"22 Weeks (OSUT)",asvab:"87 CO",bonus:true},
+  {mos:"19K",title:"M1 Armor Crewmember",cat:"combat",desc:"Operate and fight in the M1 Abrams Main Battle Tank.",training:"22 Weeks (OSUT)",asvab:"87 CO",bonus:true},
+  {mos:"25B",title:"Information Technology Specialist",cat:"intel",desc:"Maintain, process, and troubleshoot computer systems and networks.",training:"20 Weeks",asvab:"95 ST",bonus:true},
+  {mos:"25D",title:"Cyber Network Defender",cat:"intel",desc:"Protect and defend tactical networks against intrusion and cyberattacks.",training:"14 Weeks",asvab:"105 GT",bonus:true},
+  {mos:"25H",title:"Network Communication Systems",cat:"intel",desc:"Install and maintain large-scale military network systems.",training:"19 Weeks",asvab:"95 ST",bonus:true},
+  {mos:"25S",title:"Satellite Comm Operator",cat:"intel",desc:"Maintain global satellite communication links.",training:"18 Weeks",asvab:"117 EL / 102 ST",bonus:true},
+  {mos:"25U",title:"Signal Support Specialist",cat:"intel",desc:"Maintain all communication equipment for a military unit.",training:"16 Weeks",asvab:"92 SC / 95 EL",bonus:true},
+  {mos:"31B",title:"Military Police",cat:"combat",desc:"Enforce military law and maintain battlefield security operations.",training:"20 Weeks (OSUT)",asvab:"91 ST",bonus:true},
+  {mos:"31K",title:"Working Dog Handler",cat:"combat",desc:"Work with highly trained military dogs for security and detection.",training:"18 Weeks",asvab:"91 ST",bonus:true},
+  {mos:"35F",title:"Intelligence Analyst",cat:"intel",desc:"Synthesize battlefield data into actionable tactical intelligence reports.",training:"13 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"35G",title:"Geospatial Imagery Analyst",cat:"intel",desc:"Analyze imagery to identify enemy locations and terrain features.",training:"22 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"35L",title:"Counter Intelligence Agent",cat:"intel",desc:"Detect and neutralize threats from foreign intelligence services.",training:"18 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"35M",title:"Human Intel Collector",cat:"intel",desc:"Conduct interrogations and debriefings to gather intelligence.",training:"20 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"35N",title:"Signal Intel Analyst",cat:"intel",desc:"Intercept and analyze enemy radio and electronic signals.",training:"27 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"35P",title:"Cryptologic Linguist",cat:"intel",desc:"Translate foreign communications to identify threats. Language training included.",training:"Varies",asvab:"91 ST / DLAB",bonus:true},
+  {mos:"35T",title:"MI Systems Maintainer",cat:"intel",desc:"Repair and maintain intelligence computer networks and equipment.",training:"40 Weeks",asvab:"112 ST",bonus:true},
+  {mos:"37F",title:"Psychological Operations",cat:"intel",desc:"Influence the emotions and behavior of foreign populations.",training:"14 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"38B",title:"Civil Affairs Specialist",cat:"logistics",desc:"Liaison between the military and civilian authorities and populations.",training:"13 Weeks",asvab:"101 ST",bonus:true},
+  {mos:"42A",title:"Human Resource Specialist",cat:"logistics",desc:"Manage personnel records and soldier career actions and benefits.",training:"9 Weeks",asvab:"90 CL / 100 GT",bonus:false},
+  {mos:"46S",title:"Public Affairs Specialist",cat:"logistics",desc:"Capture military stories through writing, photography, and video production.",training:"25 Weeks",asvab:"107 GT",bonus:false},
+  {mos:"56M",title:"Religious Affairs",cat:"logistics",desc:"Assist Chaplains in providing spiritual support to soldiers.",training:"7 Weeks",asvab:"90 CL",bonus:false},
+  {mos:"68A",title:"Biomedical Equipment",cat:"medical",desc:"Repair and maintain advanced hospital medical equipment.",training:"41 Weeks",asvab:"107 GT / 110 EL",bonus:true},
+  {mos:"68C",title:"Practical Nursing",cat:"medical",desc:"Provide emergency and routine nursing care for soldiers.",training:"52 Weeks",asvab:"101 ST / 107 GT",bonus:true},
+  {mos:"68D",title:"Operating Room Specialist",cat:"medical",desc:"Assist surgeons in surgical procedures and operating room management.",training:"19 Weeks",asvab:"91 ST",bonus:false},
+  {mos:"68E",title:"Dental Specialist",cat:"medical",desc:"Assist dentists in clinical and laboratory dental duties.",training:"8 Weeks",asvab:"91 ST",bonus:false},
+  {mos:"68K",title:"Medical Laboratory Specialist",cat:"medical",desc:"Conduct medical tests and laboratory procedures to diagnose diseases.",training:"52 Weeks",asvab:"106 ST",bonus:true},
+  {mos:"68W",title:"Combat Medic",cat:"medical",desc:"Provide emergency medical treatment on the battlefield and in garrison.",training:"16 Weeks",asvab:"107 ST",bonus:true},
+  {mos:"74D",title:"CBRN Specialist",cat:"combat",desc:"Detect and protect against chemical, biological, radiological, and nuclear threats.",training:"9 Weeks",asvab:"93 ST",bonus:false},
+  {mos:"88H",title:"Cargo Specialist",cat:"logistics",desc:"Receive and process military cargo, freight, and equipment shipments.",training:"8 Weeks",asvab:"90 CL",bonus:false},
+  {mos:"88M",title:"Motor Transport Operator",cat:"logistics",desc:"Drive and operate wheeled vehicles to transport cargo and personnel.",training:"7 Weeks",asvab:"87 OF",bonus:true},
+  {mos:"88N",title:"Transportation Coordinator",cat:"logistics",desc:"Coordinate all modes of transportation for military movements.",training:"8 Weeks",asvab:"95 CL",bonus:false},
+  {mos:"91A",title:"Wheeled Vehicle Mechanic",cat:"logistics",desc:"Maintain and repair all wheeled military vehicles.",training:"16 Weeks",asvab:"92 MM",bonus:true},
+  {mos:"91B",title:"Wheeled Vehicle Mechanic (11B)",cat:"logistics",desc:"Repair light-wheeled vehicles and tracked combat systems.",training:"16 Weeks",asvab:"92 MM",bonus:false},
+  {mos:"91L",title:"Construction Equipment Repairer",cat:"engineer",desc:"Maintain and repair heavy construction and earthmoving equipment.",training:"12 Weeks",asvab:"93 MM",bonus:false},
+  {mos:"91M",title:"Bradley Fighting Vehicle Mechanic",cat:"combat",desc:"Maintain and repair Bradley Fighting Vehicle systems.",training:"20 Weeks",asvab:"92 MM",bonus:true},
+  {mos:"91P",title:"Artillery Mechanic",cat:"combat",desc:"Maintain and repair howitzers and other artillery systems.",training:"10 Weeks",asvab:"93 MM",bonus:false},
+  {mos:"92A",title:"Automated Logistical Specialist",cat:"logistics",desc:"Manage inventory records and supply chain for military units.",training:"10 Weeks",asvab:"90 CL",bonus:false},
+  {mos:"92F",title:"Petroleum Supply Specialist",cat:"logistics",desc:"Store and distribute petroleum products for military operations.",training:"9 Weeks",asvab:"88 OF",bonus:true},
+  {mos:"92G",title:"Food Service Specialist",cat:"logistics",desc:"Prepare and manage food service for military personnel.",training:"9 Weeks",asvab:"88 GM",bonus:false},
+  {mos:"92M",title:"Mortuary Affairs",cat:"logistics",desc:"Process, care for, and evacuate deceased military personnel.",training:"9 Weeks",asvab:"88 GM",bonus:false},
+  {mos:"92W",title:"Water Treatment Specialist",cat:"logistics",desc:"Manage potable water supply and purification for troops.",training:"8 Weeks",asvab:"88 OF",bonus:false},
+  {mos:"92Y",title:"Unit Supply Specialist",cat:"logistics",desc:"Issue and maintain supplies and equipment for a military unit.",training:"8 Weeks",asvab:"90 CL",bonus:false},
+  {mos:"94A",title:"Land Combat Electronic Missile",cat:"intel",desc:"Maintain surface-to-air missile and electronic warfare systems.",training:"21 Weeks",asvab:"107 EL / 98 MM",bonus:true},
+  {mos:"94E",title:"Radio and Communications Repairer",cat:"intel",desc:"Repair and maintain all Army communication equipment.",training:"24 Weeks",asvab:"107 EL",bonus:true},
+  {mos:"94F",title:"Special Electronic Devices Repairer",cat:"intel",desc:"Maintain sophisticated electronic devices and systems.",training:"27 Weeks",asvab:"107 EL",bonus:true},
+  {mos:"94H",title:"Test Measurement & Diagnostic Equipment",cat:"intel",desc:"Calibrate and maintain precision electronic test equipment.",training:"23 Weeks",asvab:"107 EL",bonus:false},
+  {mos:"94M",title:"Radar Repairer",cat:"intel",desc:"Maintain all types of Army radar systems.",training:"25 Weeks",asvab:"107 EL",bonus:true},
+  {mos:"94P",title:"Multiple Launch Rocket System Repairer",cat:"combat",desc:"Maintain the M270 MLRS and M142 HIMARS rocket systems.",training:"15 Weeks",asvab:"107 EL",bonus:true}
+];
+
+const ARMORIES=[
+  {name:"Morristown Armory",address:"216 South St, Morristown, NJ 07960",phone:"(973) 656-9043",drill:"Sat–Sun 0730",recruiter:"SSG John Doe"},
+  {name:"Sea Girt Armory",address:"1325 Sea Girt Ave, Sea Girt, NJ 08750",phone:"(732) 974-1315",drill:"Sat 0800",recruiter:"MSG Jane Smith"},
+  {name:"Trenton Armory",address:"200 Pennsylvania Ave, Trenton, NJ 08625",phone:"(609) 530-3040",drill:"Sat–Sun 0700",recruiter:"1SG Mike Johnson"},
+  {name:"Vineland Armory",address:"1000 West Wheat Rd, Vineland, NJ 08360",phone:"(856) 405-6505",drill:"Sat 0830",recruiter:"SSG Sarah Lee"},
+  {name:"Teaneck Armory",address:"460 Tryon Ave, Teaneck, NJ 07666",phone:"(201) 836-0325",drill:"Sat–Sun 0730",recruiter:"SFC David Kim"},
+  {name:"Joint Base McGuire-Dix-Lakehurst",address:"2903 McGuire Blvd, JBMDL, NJ 08641",phone:"(609) 754-3201",drill:"Sat 0700",recruiter:"MSG Robert Wilson"},
+  {name:"Fort Dix Armory",address:"Main Post, Fort Dix, NJ 08640",phone:"(609) 562-2727",drill:"Fri–Sun 1800",recruiter:"1SG Lisa Chen"},
+  {name:"Egg Harbor Township Armory",address:"4000 English Creek Ave, Egg Harbor Twp, NJ 08234",phone:"(609) 645-0118",drill:"Sat 0830",recruiter:"SSG Carlos Rivera"},
+  {name:"Flemington Armory",address:"180 Route 31 North, Flemington, NJ 08822",phone:"(908) 788-2375",drill:"Sat–Sun 0800",recruiter:"SFC Emily Park"},
+  {name:"Lakewood Armory",address:"1780 Swarthmore Ave, Lakewood, NJ 08701",phone:"(732) 367-6000",drill:"Sat 0730",recruiter:"SSG Amanda Torres"},
+  {name:"Hackettstown Armory",address:"610 Washington St, Hackettstown, NJ 07840",phone:"(908) 850-3155",drill:"Sat–Sun 0830",recruiter:"MSG Kevin Patel"}
+];
+
+// ─── RENDER MOS ─────────────────────────────────────────────────────────────
+let currentCat = 'all', currentSearch = '';
+function renderMOS(){
+  const grid = document.getElementById('mos-grid');
+  const q = currentSearch.toLowerCase();
+  const filtered = CAREERS.filter(c=>{
+    const catOk = currentCat==='all'||c.cat===currentCat;
+    const searchOk = !q||(c.mos.toLowerCase().includes(q)||c.title.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.cat.toLowerCase().includes(q));
+    return catOk&&searchOk;
+  });
+  document.getElementById('mos-count').textContent=`Showing ${filtered.length} of ${CAREERS.length} careers`;
+  grid.innerHTML=filtered.map(c=>`
+    <div class="mc" onclick="showMOS('${c.mos}')">
+      <div class="mc-head">
+        <span class="mc-mos">${c.mos}</span>
+        ${c.bonus?'<span class="mc-bonus">BONUS</span>':''}
+      </div>
+      <span class="mc-cat cat-${c.cat}">${c.cat}</span>
+      <h4>${c.title}</h4>
+      <p>${c.desc}</p>
+      <div class="mc-meta">
+        <span>ASVAB: ${c.asvab}</span>
+        <span>${c.training}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterMOS(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.mos-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderMOS();
+}
+
+document.getElementById('mos-search').addEventListener('input',function(){
+  currentSearch=this.value;renderMOS();
+});
+
+function showMOS(code){
+  const c=CAREERS.find(x=>x.mos===code);if(!c)return;
+  document.getElementById('mm-cat').innerHTML=`<span class="mc-cat cat-${c.cat}" style="font-size:10px">${c.cat}</span>`;
+  document.getElementById('mm-title').textContent=c.title;
+  document.getElementById('mm-code').textContent=`MOS ${c.mos}`;
+  document.getElementById('mm-desc').textContent=c.desc;
+  document.getElementById('mm-asvab').textContent=c.asvab;
+  document.getElementById('mm-training').textContent=c.training;
+  const b=document.getElementById('mm-bonus');
+  b.style.display=c.bonus?'block':'none';
+  openModal('mos-modal');
+}
+
+// ─── RENDER ARMORIES ────────────────────────────────────────────────────────
+function renderArmories(){
+  document.getElementById('arm-grid').innerHTML=ARMORIES.map(a=>`
+    <div class="ac">
+      <div class="ac-head">
+        <h3>${a.name}</h3>
+        <span class="ac-drill">${a.drill}</span>
+      </div>
+      <p class="ac-addr">📍 ${a.address}</p>
+      <p class="ac-rec">Recruiter: ${a.recruiter}</p>
+      <a class="ac-phone" href="tel:${a.phone}">${a.phone}</a>
+    </div>
+  `).join('');
+}
+
+// ─── ELIGIBILITY ────────────────────────────────────────────────────────────
+function calcElig(e){
+  e.preventDefault();
+  const age=parseInt(document.getElementById('e-age').value);
+  const edu=document.getElementById('e-edu').value;
+  const cit=document.getElementById('e-cit').value;
+  const asvab=parseInt(document.getElementById('e-asvab').value);
+  const prior=document.getElementById('e-prior').value;
+  const cat=document.getElementById('e-cat').value;
+
+  let score=0;let msgs=[];
+  // Age
+  if(age>=17&&age<=35){score+=25}
+  else if(age>=36&&age<=42){score+=12;msgs.push('Age waiver may be required (36–42).')}
+  else{msgs.push('Age outside standard range (17–35). Talk to a recruiter about waivers.')}
+  // Education
+  if(edu==='hs'||edu==='college'){score+=20}
+  else if(edu==='ged'){score+=15;msgs.push('GED accepted with qualifying ASVAB score.')}
+  else{msgs.push('High school diploma or GED required.')}
+  // Citizenship
+  if(cit==='us'){score+=20}
+  else if(cit==='pr'){score+=15;msgs.push('Permanent Residents may be eligible. Citizenship required for some MOS.')}
+  else{msgs.push('U.S. citizenship or Permanent Residency required to enlist.')}
+  // ASVAB
+  if(asvab>=110){score+=35;msgs.push('Excellent ASVAB — qualifies for nearly every MOS including Cyber and SF.')}
+  else if(asvab>=100){score+=28;msgs.push('Strong ASVAB — qualifies for advanced intelligence and tech roles.')}
+  else if(asvab>=90){score+=20;msgs.push('Good ASVAB — qualifies for most MOS positions.')}
+  else if(asvab>=80){score+=10;msgs.push('Minimum ASVAB — qualifies for select combat and support roles.')}
+  else{msgs.push('ASVAB score below minimum (80). Consider prep resources.')}
+  // Prior service bonus
+  if(prior==='active'){score=Math.min(100,score+5);msgs.push('Prior active duty — rank and benefits may transfer directly.')}
+  else if(prior==='ng'){score=Math.min(100,score+3)}
+
+  const pct=Math.min(100,score);
+  let status,color;
+  if(pct>=80){status='Highly Eligible';color='#70c98b'}
+  else if(pct>=60){status='Likely Eligible';color='var(--gold)'}
+  else if(pct>=40){status='Potentially Eligible';color='#c9a870'}
+  else{status='May Need Waiver';color='#c97070'}
+
+  const catFilter=cat==='any'?null:cat;
+  const recs=CAREERS.filter(c=>{
+    if(catFilter&&c.cat!==catFilter)return false;
+    const req=parseInt((c.asvab.match(/\d+/)||[0])[0]);
+    return asvab>=req;
+  }).sort((a,b)=>b.bonus-a.bonus).slice(0,3);
+
+  const res=document.getElementById('elig-result');
+  document.getElementById('elig-score-val').textContent=pct+'%';
+  document.getElementById('elig-score-val').style.color=color;
+  document.getElementById('elig-status').textContent=status;
+  document.getElementById('elig-status').style.color=color;
+  const mainMsg=pct>=80?'You meet the standard requirements for enlistment. Connect with a recruiter to take the next step.':pct>=60?'You likely qualify for enlistment. A recruiter can confirm details and walk you through next steps.':'You may qualify with waivers or by improving your ASVAB score. A recruiter can help.';
+  document.getElementById('elig-msg').textContent=mainMsg+(msgs.length?' '+msgs[0]:'');
+  document.getElementById('elig-recs').innerHTML=recs.map(c=>`
+    <div class="elig-rec">
+      <div class="rm">MOS ${c.mos}</div>
+      <div class="rt">${c.title}</div>
+    </div>
+  `).join('');
+  res.style.display='block';
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ─── MODALS ─────────────────────────────────────────────────────────────────
+function openModal(id){
+  const m=document.getElementById((id.endsWith('-modal')?id:id+'-modal'));
+  if(m){m.classList.add('open');document.body.style.overflow='hidden'}
+}
+function closeModal(id){
+  const m=document.getElementById(id);
+  if(m){m.classList.remove('open');document.body.style.overflow=''}
+}
+
+function submitContact(e){
+  e.preventDefault();
+  document.getElementById('contact-form').style.display='none';
+  document.getElementById('contact-success').style.display='block';
+}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-bg.open').forEach(m=>{m.classList.remove('open');document.body.style.overflow=''})}});
+
+// ─── NAV ────────────────────────────────────────────────────────────────────
+function toggleMenu(){document.getElementById('mm').classList.toggle('open')}
+function closeMenu(){document.getElementById('mm').classList.remove('open')}
+
+// Close mobile menu on scroll
+window.addEventListener('scroll',()=>{
+  closeMenu();
+  // Scroll progress
+  const sp=document.getElementById('sp');
+  const pct=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;
+  sp.style.width=pct+'%';
+});
+
+// Smooth scroll nav links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  });
+});
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+renderMOS();
+renderArmories();
+</script>
+</body>
+</html>
